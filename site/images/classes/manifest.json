@@ -1,0 +1,71 @@
+{
+  "sourceIndex": "https://apexlegends.wiki.gg/wiki/Category:Legend_class_icons",
+  "officialSourceSearch": "EAキャラクターページと現行クラス解説ページで単独SVG/PNGを確認できず、許可された代替のApex Legends Wikiから取得。旧Offensive/Defensive/Support_oldではなく現在の5クラスファイルを選択。",
+  "icons": [
+    {
+      "key": "assault",
+      "file": "assault.svg",
+      "sourceUrl": "https://apexlegends.wiki.gg/images/Assault_Class.svg?8da682",
+      "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Assault_Class.svg",
+      "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+      "checkedOn": "2026-12-01",
+      "bytes": 3422,
+      "sha256": "80f7be92f26079ebd7d1256c12dfbb178d84c17ec423b8d947942d4385da982a",
+      "modifications": "なし",
+      "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+      "sourceLicenseNotice": "Public domain release indicated on the source file page (game trademarks remain with EA / Respawn)"
+    },
+    {
+      "key": "skirmisher",
+      "file": "skirmisher.svg",
+      "sourceUrl": "https://apexlegends.wiki.gg/images/Skirmisher_Class.svg?32e633",
+      "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Skirmisher_Class.svg",
+      "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+      "checkedOn": "2026-12-01",
+      "bytes": 1767,
+      "sha256": "ce5f813a6035443c647107d6b41340454a1d701bfe797725f63de01da8cc6ee5",
+      "modifications": "なし",
+      "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+      "sourceLicenseNotice": "EA / Respawn copyrighted game content, as indicated on the source file page"
+    },
+    {
+      "key": "recon",
+      "file": "recon.svg",
+      "sourceUrl": "https://apexlegends.wiki.gg/images/Recon_Class.svg?37ef19",
+      "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Recon_Class.svg",
+      "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+      "checkedOn": "2026-12-01",
+      "bytes": 3588,
+      "sha256": "687fc99339842b251e3e9da6d072a8ef271e80088df7d99939899a4b69fcb3c5",
+      "modifications": "なし",
+      "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+      "sourceLicenseNotice": "Public domain release indicated on the source file page (game trademarks remain with EA / Respawn)"
+    },
+    {
+      "key": "support",
+      "file": "support.svg",
+      "sourceUrl": "https://apexlegends.wiki.gg/images/Support_Class.svg?e8efe3",
+      "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Support_Class.svg",
+      "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+      "checkedOn": "2026-12-01",
+      "bytes": 2473,
+      "sha256": "96c1cf52e21f341093be058454f0ad63e5565d29421bdca0f603a3d16eea0318",
+      "modifications": "なし",
+      "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+      "sourceLicenseNotice": "Public domain release indicated on the source file page (game trademarks remain with EA / Respawn)"
+    },
+    {
+      "key": "controller",
+      "file": "controller.svg",
+      "sourceUrl": "https://apexlegends.wiki.gg/images/Controller_Class.svg?6c83c9",
+      "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Controller_Class.svg",
+      "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+      "checkedOn": "2026-12-01",
+      "bytes": 3996,
+      "sha256": "e5e93acb71907abcb9e839c2e8d56c5f3ea46ca4ca9abc3ff825d9e8ccfb478e",
+      "modifications": "なし",
+      "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+      "sourceLicenseNotice": "Public domain release indicated on the source file page (game trademarks remain with EA / Respawn)"
+    }
+  ]
+}

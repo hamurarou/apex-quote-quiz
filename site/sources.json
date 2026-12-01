@@ -1,0 +1,640 @@
+{
+  "logo": {
+    "file": "images/logo.png",
+    "color": "white",
+    "source": "https://drop-assets.ea.com/images/F1GeiHWipvvKj7GtUVP3U/819fe8e0b02c2e85f3ac441af58c2fbb/Apex-legends_Nav-logo_white.svg",
+    "conversion": "公式SVGを形・色を変えずにPNGへ変換"
+  },
+  "legends": [
+    {
+      "slug": "bloodhound",
+      "name": "ブラッドハウンド",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/bloodhound",
+      "image_url": "https://drop-assets.ea.com/images/74yW8P5W3TW2rYgivzDNZi/5a33b4a103c723f5592eae941b2ceaf8/Apex-Legends_Bloodhound-16x9.png",
+      "file": "images/legends/bloodhound.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 358001,
+      "alpha_bbox": [
+        280,
+        51,
+        733,
+        630
+      ]
+    },
+    {
+      "slug": "gibraltar",
+      "name": "ジブラルタル",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/gibraltar",
+      "image_url": "https://drop-assets.ea.com/images/6XIxAAObnTMWiEF2sqbGys/91151039ab55e3f18af5e752050a45b4/Apex-Legends_Gibraltar-16x9.png",
+      "file": "images/legends/gibraltar.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 432305,
+      "alpha_bbox": [
+        344,
+        30,
+        789,
+        630
+      ]
+    },
+    {
+      "slug": "lifeline",
+      "name": "ライフライン",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/lifeline",
+      "image_url": "https://drop-assets.ea.com/images/4p3Gy6KLqxzkDCTL6m4jkR/f3543a0fa822db15007fa2fd8106ff79/Apex-Legends_Lifeline-16x9.png",
+      "file": "images/legends/lifeline.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 390262,
+      "alpha_bbox": [
+        200,
+        6,
+        812,
+        630
+      ]
+    },
+    {
+      "slug": "pathfinder",
+      "name": "パスファインダー",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/pathfinder",
+      "image_url": "https://drop-assets.ea.com/images/4e9Ry1VEVWvaYc0SRpdmPE/66a8ae6d7368b25edaac46cc4c676bba/Apex-Legends_Pathfinder-16x9.png",
+      "file": "images/legends/pathfinder.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 287639,
+      "alpha_bbox": [
+        348,
+        10,
+        746,
+        630
+      ]
+    },
+    {
+      "slug": "wraith",
+      "name": "レイス",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/wraith",
+      "image_url": "https://drop-assets.ea.com/images/55frFMnl3iqhxWEndIxQQZ/b894898ef2a40fb63aecdb1dc1dd06c5/Apex-Legends_Wraith-16x9.png",
+      "file": "images/legends/wraith.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 284059,
+      "alpha_bbox": [
+        371,
+        27,
+        741,
+        630
+      ]
+    },
+    {
+      "slug": "bangalore",
+      "name": "バンガロール",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/bangalore",
+      "image_url": "https://drop-assets.ea.com/images/3eNAYWrYUCqmkqhCnygQon/db2cf41ea8cd6e88dbc731c12bb0aa9d/Apex-Legends_Bangalore-16x9.png",
+      "file": "images/legends/bangalore.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 321343,
+      "alpha_bbox": [
+        373,
+        3,
+        759,
+        630
+      ]
+    },
+    {
+      "slug": "caustic",
+      "name": "コースティック",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/caustic",
+      "image_url": "https://drop-assets.ea.com/images/5mBGNKH1Gwuer0PO1P2UgX/aacd3cf777a5f60630b4bb0fee559fd2/Apex-Legends_Caustic-16x9.png",
+      "file": "images/legends/caustic.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 329616,
+      "alpha_bbox": [
+        358,
+        74,
+        767,
+        630
+      ]
+    },
+    {
+      "slug": "mirage",
+      "name": "ミラージュ",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/mirage",
+      "image_url": "https://drop-assets.ea.com/images/6q5eXDp6PtGLdDxu0TBc4n/ec5526e8ceba0b817c55ad2725797c91/Apex-Legends_Mirage-16x9.png",
+      "file": "images/legends/mirage.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 357204,
+      "alpha_bbox": [
+        338,
+        54,
+        792,
+        630
+      ]
+    },
+    {
+      "slug": "octane",
+      "name": "オクタン",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/octane",
+      "image_url": "https://drop-assets.ea.com/images/1jfSUKCMDTTuLX54SfhDyC/8804bffa5078a97fa4592e42d1f5fb74/Apex-Legends_Octane-16x9.png",
+      "file": "images/legends/octane.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 383751,
+      "alpha_bbox": [
+        294,
+        80,
+        812,
+        630
+      ]
+    },
+    {
+      "slug": "wattson",
+      "name": "ワットソン",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/wattson",
+      "image_url": "https://drop-assets.ea.com/images/6leMmMxxOrGrKPaol7J9HT/eb35916667a24ba2cce240d6d498c873/Apex-Legends_Wattson-16x9.png",
+      "file": "images/legends/wattson.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 336369,
+      "alpha_bbox": [
+        337,
+        71,
+        788,
+        630
+      ]
+    },
+    {
+      "slug": "crypto",
+      "name": "クリプト",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/crypto",
+      "image_url": "https://drop-assets.ea.com/images/6SZdDOLo9Edcxd0r1XuOTT/53bdf10fed9965acf70f6bbf55621f41/Apex-Legends_Crypto-16x9.png",
+      "file": "images/legends/crypto.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 325204,
+      "alpha_bbox": [
+        362,
+        12,
+        809,
+        630
+      ]
+    },
+    {
+      "slug": "revenant",
+      "name": "レヴナント",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/revenant",
+      "image_url": "https://drop-assets.ea.com/images/20VPcYp283PlOEeDUcOEf3/1e82c893baa3a2ee148746fedf77fe66/Apex-Legends_Revenant-16x9.png",
+      "file": "images/legends/revenant.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 273652,
+      "alpha_bbox": [
+        307,
+        71,
+        768,
+        630
+      ]
+    },
+    {
+      "slug": "loba",
+      "name": "ローバ",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/loba",
+      "image_url": "https://drop-assets.ea.com/images/LJDtBsWsdMt8pGqZPbell/df0f3dc82fe5cda27463c513e9a330c2/Apex-Legends_Loba-16x9.png",
+      "file": "images/legends/loba.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 445144,
+      "alpha_bbox": [
+        171,
+        25,
+        802,
+        630
+      ]
+    },
+    {
+      "slug": "rampart",
+      "name": "ランパート",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/rampart",
+      "image_url": "https://drop-assets.ea.com/images/rK4LG5MttJjSMWIuMTrTP/9a13916bc29ff4a84f86ba41fda21cc4/Apex-Legends_Rampart-16x9.png",
+      "file": "images/legends/rampart.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 551946,
+      "alpha_bbox": [
+        275,
+        0,
+        999,
+        630
+      ]
+    },
+    {
+      "slug": "horizon",
+      "name": "ホライゾン",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/horizon",
+      "image_url": "https://drop-assets.ea.com/images/5oqKa792gUkZKQd8T1iuXO/ee3f5ee6b5a6060fbac7b93bbe817f76/Apex-Legends_Horizon-16x9.png",
+      "file": "images/legends/horizon.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 370283,
+      "alpha_bbox": [
+        317,
+        40,
+        821,
+        630
+      ]
+    },
+    {
+      "slug": "fuse",
+      "name": "ヒューズ",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/fuse",
+      "image_url": "https://drop-assets.ea.com/images/26i1o0C1t2kOPUNFldoeU4/aad16f71189a31d8dc866719872864a2/Apex-Legends_Fuse-16x9.png",
+      "file": "images/legends/fuse.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 396124,
+      "alpha_bbox": [
+        197,
+        40,
+        834,
+        630
+      ]
+    },
+    {
+      "slug": "valkyrie",
+      "name": "ヴァルキリー",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/valkyrie",
+      "image_url": "https://drop-assets.ea.com/images/7xrCvGqnE8XkImgPMozoRh/ea74852265aa2b4fc9945b0d8f668b8f/Apex-Legends_Valkyrie-16x9.png",
+      "file": "images/legends/valkyrie.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 438405,
+      "alpha_bbox": [
+        189,
+        77,
+        814,
+        630
+      ]
+    },
+    {
+      "slug": "seer",
+      "name": "シア",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/seer",
+      "image_url": "https://drop-assets.ea.com/images/1bCwBMJ5AmxAqHlIrbVp9x/bb183f7fdca70db828d45698b3cc07c2/Apex-Legends_Seer-16x9.png",
+      "file": "images/legends/seer.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 298059,
+      "alpha_bbox": [
+        383,
+        69,
+        730,
+        630
+      ]
+    },
+    {
+      "slug": "ash",
+      "name": "アッシュ",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/ash",
+      "image_url": "https://drop-assets.ea.com/images/3S09s6RVyRJmpBf1ignXPB/0179deff44c7dae22202327691064576/Apex-Legends_Ash-16x9.png",
+      "file": "images/legends/ash.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 301963,
+      "alpha_bbox": [
+        359,
+        40,
+        783,
+        630
+      ]
+    },
+    {
+      "slug": "mad-maggie",
+      "name": "マッドマギー",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/mad-maggie",
+      "image_url": "https://drop-assets.ea.com/images/2nK3rH90O07NUD8pGSEj4n/43bb277ef45df192e0c50e9b5a5fe950/Apex-Legends_Mad-Maggie-16x9.png",
+      "file": "images/legends/mad-maggie.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 347900,
+      "alpha_bbox": [
+        336,
+        39,
+        820,
+        630
+      ]
+    },
+    {
+      "slug": "newcastle",
+      "name": "ニューキャッスル",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/newcastle",
+      "image_url": "https://drop-assets.ea.com/images/4nV4DqMKcYapF2g4QwU15J/9c80d182cd0889e4d15c4913b0afd935/Apex-Legends_Newcastle-16x9.png",
+      "file": "images/legends/newcastle.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 362863,
+      "alpha_bbox": [
+        339,
+        68,
+        770,
+        630
+      ]
+    },
+    {
+      "slug": "vantage",
+      "name": "ヴァンテージ",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/vantage",
+      "image_url": "https://drop-assets.ea.com/images/5Tlw3YlvyWib4etxcxqjck/50fd5c77037af0ebe5dbc786c8862de0/Apex-Legends_Vantage-16x9.png",
+      "file": "images/legends/vantage.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 394123,
+      "alpha_bbox": [
+        356,
+        67,
+        767,
+        630
+      ]
+    },
+    {
+      "slug": "catalyst",
+      "name": "カタリスト",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/catalyst",
+      "image_url": "https://drop-assets.ea.com/images/1QVe9Rk7cUh9R1CXqh1yLu/68404de82a6e534774e81583407a2cc0/Apex-Legends_Catalyst-16x9.png",
+      "file": "images/legends/catalyst.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 361853,
+      "alpha_bbox": [
+        295,
+        14,
+        839,
+        630
+      ]
+    },
+    {
+      "slug": "ballistic",
+      "name": "バリスティック",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/ballistic",
+      "image_url": "https://drop-assets.ea.com/images/5cJ3vuiRkhZx2DsVAwRUtr/e61a9e98a4d65cbed0c2af5ab0ce1d54/Apex-Legends_Ballistic-16x9.png",
+      "file": "images/legends/ballistic.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 442437,
+      "alpha_bbox": [
+        200,
+        57,
+        807,
+        630
+      ]
+    },
+    {
+      "slug": "conduit",
+      "name": "コンジット",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/conduit",
+      "image_url": "https://drop-assets.ea.com/images/1OJVCXO5abqG16tOE6WRLg/7b9d6e1371f47de6077ab51c47800c65/Apex-Legends_Conduit-16x9.png",
+      "file": "images/legends/conduit.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 372740,
+      "alpha_bbox": [
+        338,
+        14,
+        782,
+        630
+      ]
+    },
+    {
+      "slug": "alter",
+      "name": "オルター",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/alter",
+      "image_url": "https://drop-assets.ea.com/images/1iPb6t3TxDIESHeSllr56c/a5d03b2b0d25b1e112ec04120cd46c61/Apex-Legends_Alter-16x9.png",
+      "file": "images/legends/alter.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 385410,
+      "alpha_bbox": [
+        267,
+        16,
+        853,
+        614
+      ]
+    },
+    {
+      "slug": "sparrow",
+      "name": "スパロー",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/sparrow",
+      "image_url": "https://drop-assets.ea.com/images/5dm4sqqFWQkSDsB8bDrLH3/5b5f93f29476267b5c48dc90bd3393cf/Apex-Legends_Sparrow-16x9.png",
+      "file": "images/legends/sparrow.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 414282,
+      "alpha_bbox": [
+        236,
+        5,
+        882,
+        630
+      ]
+    },
+    {
+      "slug": "axle",
+      "name": "アクセル",
+      "source_page": "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/axle",
+      "image_url": "https://drop-assets.ea.com/images/37eQmZPoSmnSovrEXlnydN/b0206115ce11e2730272cb5471ed1685/Apex-Legends_Axle-16x9__1_.png",
+      "file": "images/legends/axle.png",
+      "width": 1120,
+      "height": 630,
+      "mode": "RGBA",
+      "transparent": true,
+      "bytes": 402940,
+      "alpha_bbox": [
+        185,
+        2,
+        924,
+        630
+      ]
+    }
+  ],
+  "metadata_checked_on": "2026-12-01",
+  "metadata_sources": [
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/bloodhound",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/gibraltar",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/lifeline",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/pathfinder",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/wraith",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/bangalore",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/caustic",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/mirage",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/octane",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/wattson",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/crypto",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/revenant",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/loba",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/rampart",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/horizon",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/fuse",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/valkyrie",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/seer",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/ash",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/mad-maggie",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/newcastle",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/vantage",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/catalyst",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/ballistic",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/conduit",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/alter",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/sparrow",
+    "https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub/axle"
+  ],
+  "rank_icons": {
+    "source": "https://apexdb.gg/ranks/",
+    "files": [
+      "images/ranks/rookie.png",
+      "images/ranks/bronze.png",
+      "images/ranks/silver.png",
+      "images/ranks/gold.png",
+      "images/ranks/platinum.png",
+      "images/ranks/diamond.png",
+      "images/ranks/master.png",
+      "images/ranks/apex-predator.png"
+    ],
+    "rank_names_source": "https://help.ea.com/ja/articles/apex-legends/ranked/",
+    "scoring_note": "正解数によるクイズ独自の区分。実際の人口分布・順位ではない。"
+  },
+  "font": {
+    "name": "Noto Sans JP",
+    "source": "https://github.com/google/fonts/tree/main/ofl/notosansjp",
+    "license": "fonts/OFL.txt",
+    "file": "fonts/interface-jp-v10.woff2",
+    "modification": "使用文字のサブセット。可変ウェイトを保持。"
+  },
+  "quote_sources": "quote-notes.json",
+  "recent_video_references": "references.json",
+  "class_icons": {
+    "sourceIndex": "https://apexlegends.wiki.gg/wiki/Category:Legend_class_icons",
+    "officialSourceSearch": "EAキャラクターページと現行クラス解説ページで単独SVG/PNGを確認できず、許可された代替のApex Legends Wikiから取得。旧Offensive/Defensive/Support_oldではなく現在の5クラスファイルを選択。",
+    "icons": [
+      {
+        "key": "assault",
+        "file": "assault.svg",
+        "sourceUrl": "https://apexlegends.wiki.gg/images/Assault_Class.svg?8da682",
+        "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Assault_Class.svg",
+        "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+        "checkedOn": "2026-12-01",
+        "bytes": 3422,
+        "sha256": "80f7be92f26079ebd7d1256c12dfbb178d84c17ec423b8d947942d4385da982a",
+        "modifications": "なし",
+        "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+        "sourceLicenseNotice": "Public domain release indicated on the source file page (game trademarks remain with EA / Respawn)"
+      },
+      {
+        "key": "skirmisher",
+        "file": "skirmisher.svg",
+        "sourceUrl": "https://apexlegends.wiki.gg/images/Skirmisher_Class.svg?32e633",
+        "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Skirmisher_Class.svg",
+        "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+        "checkedOn": "2026-12-01",
+        "bytes": 1767,
+        "sha256": "ce5f813a6035443c647107d6b41340454a1d701bfe797725f63de01da8cc6ee5",
+        "modifications": "なし",
+        "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+        "sourceLicenseNotice": "EA / Respawn copyrighted game content, as indicated on the source file page"
+      },
+      {
+        "key": "recon",
+        "file": "recon.svg",
+        "sourceUrl": "https://apexlegends.wiki.gg/images/Recon_Class.svg?37ef19",
+        "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Recon_Class.svg",
+        "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+        "checkedOn": "2026-12-01",
+        "bytes": 3588,
+        "sha256": "687fc99339842b251e3e9da6d072a8ef271e80088df7d99939899a4b69fcb3c5",
+        "modifications": "なし",
+        "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+        "sourceLicenseNotice": "Public domain release indicated on the source file page (game trademarks remain with EA / Respawn)"
+      },
+      {
+        "key": "support",
+        "file": "support.svg",
+        "sourceUrl": "https://apexlegends.wiki.gg/images/Support_Class.svg?e8efe3",
+        "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Support_Class.svg",
+        "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+        "checkedOn": "2026-12-01",
+        "bytes": 2473,
+        "sha256": "96c1cf52e21f341093be058454f0ad63e5565d29421bdca0f603a3d16eea0318",
+        "modifications": "なし",
+        "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+        "sourceLicenseNotice": "Public domain release indicated on the source file page (game trademarks remain with EA / Respawn)"
+      },
+      {
+        "key": "controller",
+        "file": "controller.svg",
+        "sourceUrl": "https://apexlegends.wiki.gg/images/Controller_Class.svg?6c83c9",
+        "sourcePage": "https://apexlegends.wiki.gg/wiki/File:Controller_Class.svg",
+        "sourceType": "Apex Legends Wiki（ゲームクラスアイコン）",
+        "checkedOn": "2026-12-01",
+        "bytes": 3996,
+        "sha256": "e5e93acb71907abcb9e839c2e8d56c5f3ea46ca4ca9abc3ff825d9e8ccfb478e",
+        "modifications": "なし",
+        "sourceCredit": "Apex Legends Wiki / uploaded by Specgineff (2023-02-19)",
+        "sourceLicenseNotice": "Public domain release indicated on the source file page (game trademarks remain with EA / Respawn)"
+      }
+    ]
+  }
+}

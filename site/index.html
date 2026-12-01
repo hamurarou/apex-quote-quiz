@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#db5648">
+  <meta name="description" content="このセリフ、どのレジェンド？ APEX Legendsのレジェンドを4択で当てる非公式ファンクイズ。全28人の画像付きレジェンド一覧も。">
+  <title>APEX｜このセリフ、どのレジェンド？</title>
+  <link rel="canonical" href="{{SITE_URL}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{SITE_URL}}">
+  <meta property="og:title" content="このセリフ、どのレジェンド？">
+  <meta property="og:description" content="普段どれだけセリフを聞いてる？ 全10問・4択でレジェンドを当てよう。">
+  <meta property="og:image" content="{{SITE_URL}}images/share-card.jpg?v=1">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="このセリフ、どのレジェンド？ アッシュ、スパロー、コンジットのイラスト">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="このセリフ、どのレジェンド？">
+  <meta name="twitter:description" content="普段どれだけセリフを聞いてる？ 全10問・4択でレジェンドを当てよう。">
+  <meta name="twitter:image" content="{{SITE_URL}}images/share-card.jpg?v=1">
+  <meta name="twitter:image:alt" content="このセリフ、どのレジェンド？ アッシュ、スパロー、コンジットのイラスト">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/interface-jp-v10.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="refinements.css?v=12">
+  <script src="legends.js" defer></script>
+  <script src="data.js?v=6" defer></script>
+  <script src="quiz-core.js?v=8" defer></script>
+  <script src="result-data.js?v=1" defer></script>
+  <script src="app.js?v=9" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="ホーム"><img src="images/logo.png" alt="APEX Legends" width="868" height="580"><span>非公式ファンクイズ</span></a>
+      <nav aria-label="メインメニュー"><a href="#quiz" data-start>クイズで遊ぶ</a><a href="#legends">レジェンド一覧</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <div id="home-view">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy"><p class="hero-kicker">APEX LEGENDS 非公式</p><h1 id="hero-title">このセリフ、<span>どのレジェンド？</span></h1><p class="hero-description">普段どれだけセリフを聞いてる？</p></div>
+        <div class="hero-art" aria-label="アッシュ、スパロー、コンジットのイラスト" role="img">
+          <div class="hero-person ash"><img src="images/legends/ash.png" alt="" width="1120" height="630" fetchpriority="high"></div>
+          <div class="hero-person sparrow"><img src="images/legends/sparrow.png" alt="" width="1120" height="630" fetchpriority="high"></div>
+          <div class="hero-person conduit"><img src="images/legends/conduit.png" alt="" width="1120" height="630" fetchpriority="high"></div>
+        </div>
+        <div class="hero-action"><button class="button primary" type="button" data-start>クイズを始める<span class="play-icon" aria-hidden="true"></span></button><p class="sample-note" id="pool-note">全10問 ／ 4択 ／ 時間制限なし</p></div>
+      </section>
+      <section class="rank-share page-width" aria-labelledby="rank-share-title">
+        <div class="rank-share-emblem" id="home-rank-emblem" aria-hidden="true"><img class="rank-badge" src="images/ranks/rookie.png" width="120" height="120" alt=""></div>
+        <div class="rank-share-copy"><h2 id="rank-share-title">あなたのランクは？</h2><p id="home-rank-summary">10問に答えてランクを判定</p></div>
+        <div class="rank-share-actions"><button class="button secondary" type="button" data-start>ランクに挑戦</button><a class="button share-button disabled" id="home-share-x" aria-disabled="true" tabindex="-1"><span aria-hidden="true">𝕏</span> Xでシェア</a><p id="home-share-note">クイズ終了後にシェアできます</p></div>
+      </section>
+      <section class="catalog page-width" id="legends" aria-labelledby="catalog-title">
+        <div class="section-heading"><div><h2 id="catalog-title">レジェンド一覧 <span class="count-badge" id="legend-count">28</span></h2></div><p>全28人のプロフィール・アビリティ</p></div>
+        <div class="catalog-tools"><div class="filters" role="group" aria-label="クラスで絞り込む"><button class="filter active" data-class="all" aria-pressed="true">すべて</button><button class="filter" data-class="アサルト" aria-pressed="false"><img class="class-icon" src="images/classes/assault.svg" alt="" aria-hidden="true">アサルト</button><button class="filter" data-class="スカーミッシャー" aria-pressed="false"><img class="class-icon" src="images/classes/skirmisher.svg" alt="" aria-hidden="true">スカーミッシャー</button><button class="filter" data-class="リコン" aria-pressed="false"><img class="class-icon" src="images/classes/recon.svg" alt="" aria-hidden="true">リコン</button><button class="filter" data-class="サポート" aria-pressed="false"><img class="class-icon" src="images/classes/support.svg" alt="" aria-hidden="true">サポート</button><button class="filter" data-class="コントローラー" aria-pressed="false"><img class="class-icon" src="images/classes/controller.svg" alt="" aria-hidden="true">コントローラー</button></div><label class="search-field"><span aria-hidden="true">⌕</span><input id="legend-search" type="search" placeholder="名前で探す" aria-label="レジェンドを名前で検索" autocomplete="off"></label></div>
+        <p class="filter-status" id="filter-status" aria-live="polite">28人のレジェンド</p>
+        <div class="legend-grid" id="legend-grid"></div>
+        <div class="empty-state" id="empty-state" hidden><p>該当するレジェンドが見つかりません。</p><button class="button secondary" id="reset-filter">絞り込みを解除</button></div>
+      </section>
+    </div>
+    <section class="favorite-view page-width" id="favorite-view" hidden aria-labelledby="favorite-title">
+      <button class="text-button" id="favorite-home" type="button">ホームに戻る</button>
+      <h1 id="favorite-title" tabindex="-1">好きなレジェンドは？</h1>
+      <p class="favorite-intro">選んだレジェンドが、結果画面とシェア画像に登場します。</p>
+      <div class="favorite-grid" id="favorite-grid" role="group" aria-label="好きなレジェンドを1人選ぶ"></div>
+      <div class="favorite-action"><p id="favorite-selected" aria-live="polite">レジェンドを1人選んでください</p><button class="button primary" type="button" id="favorite-start" disabled>10問に挑戦</button></div>
+    </section>
+    <section class="game-view page-width" id="game-view" hidden aria-labelledby="game-title">
+      <div class="game-top"><button class="text-button" id="quit-game">ホームに戻る</button><p id="progress-text">第1問</p><span class="score-indicator" id="score-indicator">正解 0</span></div>
+      <div class="progress-label"><span id="progress-count">1 / 10</span></div><div class="progress-track" role="progressbar" id="progress" aria-label="回答の進み具合" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="progress-fill"></div></div>
+      <div class="question-panel"><h1 id="game-title" tabindex="-1"></h1><p class="question-hint">4人の中から選んでください</p></div>
+      <div class="answers" id="answers" role="group" aria-label="回答の選択肢"></div>
+      <section id="feedback" class="feedback" hidden aria-live="polite" aria-atomic="true"><div class="feedback-image" id="answer-image"></div><div class="feedback-copy"><p class="feedback-status" id="feedback-status"></p><p class="answer-name" id="answer-name"></p><p class="answer-class" id="answer-class"></p></div><button class="button primary" id="next-question">次の問題へ</button></section>
+    </section>
+    <section class="results-view page-width" id="results-view" hidden aria-labelledby="result-title">
+      <div class="result-card">
+        <div class="result-visual">
+          <div class="rank-showcase">
+            <p class="eyebrow">全10問 終了</p>
+            <h1 id="result-title" tabindex="-1">あなたのランク</h1>
+            <div class="rank-reveal" aria-hidden="true"><div class="rank-aura"></div><div class="rank-orbit"></div><div class="result-emblem" id="result-emblem"></div></div>
+            <p class="rank-label" id="rank-label"></p>
+            <p class="result-score"><strong id="result-correct"></strong><span id="result-total"></span></p>
+          </div>
+          <figure class="result-favorite">
+            <div id="result-legend-art"></div>
+            <figcaption class="result-reaction"><p id="result-legend-name"></p><p id="result-legend-quote"></p></figcaption>
+          </figure>
+        </div>
+        <div class="percentile-summary"><strong id="rank-percentile"></strong><span id="rank-share-percent"></span><small>サンプル分布による参考値</small></div><p class="unofficial-rank">正解数に応じた、このクイズのランク判定です。</p><div class="result-actions"><button class="button primary" id="play-again">もう一度挑戦</button><a class="button share-button" id="share-x" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">Xでシェア</a><button class="text-button" id="result-home">ホームに戻る</button></div></div>
+      <section class="rank-scale" aria-labelledby="rank-scale-title"><h2 id="rank-scale-title">ランク判定・回答者の割合</h2><p class="distribution-label">割合はデザイン確認用のサンプル値です。実際の回答集計ではありません。</p><div id="rank-ladder"></div><p>正解数で判定するクイズ独自のランクです。APEXのゲーム内ランクとは異なります。</p></section>
+      <div class="review-section"><h2>今回の答え合わせ</h2><div id="answer-review"></div></div>
+    </section>
+    <noscript><p class="page-width">クイズを遊ぶには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+  </main>
+  <footer class="site-footer"><div class="page-width"><p class="footer-title">APEX Legends 非公式ファンサイト</p><p>Electronic Arts および Respawn Entertainment とは提携・関係していません。</p><p lang="en">This website is not endorsed by or affiliated with EA or its licensors.</p><p>セリフ・画像：Apex Legends／EA・Respawn Entertainment。各権利は権利者に帰属します。</p><div class="footer-links"><a href="https://www.ea.com/ja/games/apex-legends/apex-legends/characters-hub" target="_blank" rel="noopener noreferrer">APEX Legends 公式サイト</a><a href="https://help.ea.com/ja/articles/security-and-rules/ea-content-policy/" target="_blank" rel="noopener noreferrer">EA コンテンツポリシー</a></div></div></footer>
+  <dialog id="legend-dialog" class="legend-dialog" aria-labelledby="dialog-name"><button class="dialog-close" id="close-dialog" aria-label="詳細を閉じる">×</button><div class="dialog-layout"><div class="dialog-art" id="dialog-art"></div><div class="dialog-content"><p class="eyebrow" id="dialog-class"></p><h2 id="dialog-name"></h2><dl class="profile-facts" id="profile-facts"></dl><h3>アビリティ</h3><dl class="abilities" id="abilities"></dl><p class="metadata-note" id="metadata-note"></p><a class="button secondary" id="official-link" href="#" target="_blank" rel="noopener noreferrer">公式プロフィールを見る</a></div></div></dialog>
+
+</body>
+</html>
