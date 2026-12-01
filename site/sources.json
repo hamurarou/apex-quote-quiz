@@ -561,7 +561,7 @@
     "name": "Noto Sans JP",
     "source": "https://github.com/google/fonts/tree/main/ofl/notosansjp",
     "license": "fonts/OFL.txt",
-    "file": "fonts/interface-jp-v10.woff2",
+    "file": "fonts/interface-jp-v11.woff2",
     "modification": "使用文字のサブセット。可変ウェイトを保持。"
   },
   "quote_sources": "quote-notes.json",

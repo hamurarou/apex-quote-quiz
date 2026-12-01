@@ -7,11 +7,15 @@ const core = require(path.join(dist, 'quiz-core.js'));
 const context = { window: {} };
 for (const file of ['legends.js', 'data.js', 'result-data.js']) vm.runInNewContext(fs.readFileSync(path.join(dist, file), 'utf8'), context);
 const data = context.window;
+const notes = JSON.parse(fs.readFileSync(path.join(dist, 'quote-notes.json'), 'utf8'));
 const home = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 const origin = home.match(/<link rel="canonical" href="([^"]+)"/)[1];
 const prepared = core.prepareQuestions(data.QUIZ_DATA, data.LEGENDS, data.QUIZ_SOURCES, data.QUIZ_CATEGORIES);
 assert.equal(prepared.issues.length, 0);
-assert.equal(prepared.questions.length, 86);
+assert.equal(prepared.questions.length, data.QUIZ_DATA.length, 'Every input quote must remain a valid, unique question');
+assert.equal(prepared.questions.length, notes.items.length);
+assert.equal(prepared.questions.filter(q => q.category === 'normal').length, notes.normal_questions);
+assert.equal(prepared.questions.filter(q => q.category === 'ability').length, notes.ability_questions);
 assert.equal(data.LEGENDS.length, 28);
 assert.equal(new Set(prepared.questions.map(q => q.legendId)).size, 28);
 assert(!home.includes('{{SITE_URL}}'));
@@ -47,4 +51,4 @@ for (const match of home.matchAll(/<(?:script|link|img)\b[^>]*?(?:src|href)="([^
   if (/^(https?:|#)/.test(value)) continue;
   assert(fs.existsSync(path.join(dist, value.split('?')[0])), `Missing asset ${value}`);
 }
-console.log('PASS: 86 questions, 28 legends, 8+2 sessions, 224 project-relative X cards, source assets and new host URLs.');
+console.log(`PASS: ${prepared.questions.length} questions, 28 legends, 8+2 sessions, 224 project-relative X cards, source assets and new host URLs.`);
