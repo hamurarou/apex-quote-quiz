@@ -26,7 +26,10 @@ fs.writeFileSync(path.join(dist, 'index.html'), home);
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 
 for (const rank of core.ranks) for (const legend of context.window.LEGENDS) {
-  const pagePath = core.resultSharePath(rank, legend.id);
+  const paths = [core.resultSharePath(rank, legend.id)];
+  // Previously shared rookie URLs remain usable after replacing the placeholder badge.
+  if (rank.id === 'rookie') paths.push(`results-v3/rookie/${legend.id}/`);
+  for (const pagePath of paths) {
   const imagePath = core.resultImagePath(rank, legend.id);
   if (!fs.existsSync(path.join(dist, imagePath))) throw new Error(`Missing ${imagePath}`);
   const url = new URL(pagePath, origin).href;
@@ -48,6 +51,7 @@ for (const rank of core.ranks) for (const legend of context.window.LEGENDS) {
   const directory = path.join(dist, pagePath);
   fs.mkdirSync(directory, { recursive: true });
   fs.writeFileSync(path.join(directory, 'index.html'), html);
+  }
 }
 fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${new URL('sitemap.xml', origin).href}\n`);
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(origin)}</loc></url></urlset>\n`);

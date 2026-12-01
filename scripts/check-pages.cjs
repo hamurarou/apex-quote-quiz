@@ -18,6 +18,7 @@ assert.equal(prepared.questions.filter(q => q.category === 'normal').length, not
 assert.equal(prepared.questions.filter(q => q.category === 'ability').length, notes.ability_questions);
 assert.equal(data.LEGENDS.length, 28);
 assert.equal(new Set(prepared.questions.map(q => q.legendId)).size, 28);
+assert.equal(core.rankImagePath(core.ranks[0]), 'images/ranks/rookie-v2.png');
 assert(!home.includes('{{SITE_URL}}'));
 assert(!home.includes('chatgpt.site'));
 assert(home.includes('Electronic Arts'));
@@ -45,6 +46,13 @@ for (const rank of core.ranks) for (const legend of data.LEGENDS) {
   assert(share.searchParams.get('text').endsWith('#Apex'));
   assert(fs.existsSync(path.join(dist, core.resultImagePath(rank, legend.id))));
   assert(fs.existsSync(path.join(dist, 'images/legends', `${legend.id}.png`)));
+  if (rank.id === 'rookie') {
+    assert.equal(pagePath, `results-v4/rookie/${legend.id}/`);
+    const legacyPath = `results-v3/rookie/${legend.id}/`;
+    const legacy = fs.readFileSync(path.join(dist, legacyPath, 'index.html'), 'utf8');
+    assert(legacy.includes(`<meta property="og:url" content="${new URL(legacyPath, origin).href}">`));
+    assert(legacy.includes(`<meta name="twitter:image" content="${imageUrl}">`));
+  }
 }
 for (const match of home.matchAll(/<(?:script|link|img)\b[^>]*?(?:src|href)="([^"]+)"/g)) {
   const value = match[1];

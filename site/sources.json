@@ -552,10 +552,18 @@
       "images/ranks/platinum.png",
       "images/ranks/diamond.png",
       "images/ranks/master.png",
-      "images/ranks/apex-predator.png"
+      "images/ranks/apex-predator.png",
+      "images/ranks/rookie-v2.png"
     ],
     "rank_names_source": "https://help.ea.com/ja/articles/apex-legends/ranked/",
-    "scoring_note": "正解数によるクイズ独自の区分。実際の人口分布・順位ではない。"
+    "scoring_note": "正解数によるクイズ独自の区分。実際の人口分布・順位ではない。",
+    "rookie_correction": {
+      "checked_on": "2026-12-02",
+      "asset_source": "https://raw.githubusercontent.com/Kiritorz/apex-scoreboard/main/assets/ranks/rookie.png",
+      "appearance_reference": "https://help.ea.com/en/articles/apex-legends/ranked/",
+      "sha256": "4b803d36c10a34da60b44f0038cede52143d0a8e2c7818d086bfd1c15751d67e",
+      "note": "未確定ランクの「？」をルーキーとして使っていた参照を修正。三角形のルーキーIVバッジに差し替え。"
+    }
   },
   "font": {
     "name": "Noto Sans JP",

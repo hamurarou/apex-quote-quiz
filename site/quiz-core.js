@@ -100,12 +100,13 @@
   }
   function rankImagePath(rank) {
     if (!ranks.some(tier => tier.id === rank.id)) throw new Error("ランクを確認してください");
-    return `images/ranks/${rank.id}.png`;
+    return `images/ranks/${rank.id === "rookie" ? "rookie-v2" : rank.id}.png`;
   }
   function resultSharePath(rank, legendId) {
     rankImagePath(rank);
     if (!/^[a-z]+(?:-[a-z]+)*$/.test(legendId)) throw new Error("レジェンドを確認してください");
-    return `results-v3/${rank.id}/${legendId}/`;
+    const version = rank.id === "rookie" ? "results-v4" : "results-v3";
+    return `${version}/${rank.id}/${legendId}/`;
   }
   function resultImagePath(rank, legendId) {
     return `images/${resultSharePath(rank, legendId).replace(/\/$/, ".jpg")}`;
