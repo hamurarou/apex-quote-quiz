@@ -93,7 +93,7 @@
     return [...ranks].reverse().find(rank => points >= rank.minimum);
   }
   function shareText(pageUrl) {
-    const lines = ["【Apexセリフクイズ】", "", "「このセリフ、どのレジェンド？」", "レジェンドのセリフをどこまで覚えているかクイズで挑戦！", "", "私のランクはこれ↓"];
+    const lines = ["「Apexのセリフ、どれだけ覚えてる？」", "レジェンドのセリフをどこまで覚えているかクイズで挑戦！", "", "私のランクはこれでした！"];
     if (/^https?:\/\//.test(pageUrl) && !/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/)/.test(pageUrl)) lines.push(pageUrl.split("#")[0]);
     lines.push("", "#Apex");
     return lines.join("\n");

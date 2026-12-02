@@ -8,6 +8,25 @@
   const questions = prepared.questions;
   if (prepared.issues.length) console.warn("セリフデータの確認:", prepared.issues);
   const state = { view: "home", filter: "all", session: [], index: 0, answers: [], answered: false, lastResult: null, favoriteLegendId: null, draftFavoriteId: null, statisticsRun: null };
+  const navigationLinks = [...document.querySelectorAll(".site-header nav a")];
+  let navigationFrame = 0;
+  function updateNavigation() {
+    let section = "quiz";
+    if (state.view === "home") {
+      const catalog = $("#legends");
+      const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const margin = parseFloat(getComputedStyle(catalog).scrollMarginTop) || 0;
+      const boundary = Math.max($(".site-header").getBoundingClientRect().bottom, padding + margin);
+      if (catalog.getBoundingClientRect().top <= boundary + 2) section = "legends";
+    }
+    for (const link of navigationLinks) {
+      if (link.hash === `#${section}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  function queueNavigationUpdate() {
+    if (!navigationFrame) navigationFrame = requestAnimationFrame(() => { navigationFrame = 0; updateNavigation(); });
+  }
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function el(tag, className, text) {
     const element = document.createElement(tag);
@@ -73,6 +92,7 @@
     $("#favorite-view").hidden = view !== "favorite";
     $("#results-view").hidden = view !== "results";
     document.body.classList.toggle("playing", view === "game");
+    updateNavigation();
   }
   function top() { window.scrollTo({ top: 0, behavior: "instant" }); }
   function home(section = "home") {
@@ -313,8 +333,12 @@
     else if (location.hash === "#results" && state.answers.length && state.answers.length === state.session.length) { if (state.view !== "results") showResults(); }
     else if (["", "#home", "#legends"].includes(location.hash)) { setView("home"); if (location.hash === "#legends") requestAnimationFrame(() => $("#legends").scrollIntoView()); }
   });
+  window.addEventListener("scroll", queueNavigationUpdate, { passive: true });
+  window.addEventListener("resize", queueNavigationUpdate);
+  window.addEventListener("pageshow", queueNavigationUpdate);
   initializeCounts();
   renderCatalog();
   if (["#quiz", "#favorite"].includes(location.hash)) chooseFavorite();
   else if (location.hash === "#results") history.replaceState(null, "", location.pathname + location.search);
+  queueNavigationUpdate();
 })();
