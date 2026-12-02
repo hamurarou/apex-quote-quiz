@@ -26,9 +26,9 @@ fs.writeFileSync(path.join(dist, 'index.html'), home);
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 
 for (const rank of core.ranks) for (const legend of context.window.LEGENDS) {
-  const paths = [core.resultSharePath(rank, legend.id)];
-  // Previously shared rookie URLs remain usable after replacing the placeholder badge.
-  if (rank.id === 'rookie') paths.push(`results-v3/rookie/${legend.id}/`);
+  // Keep old result links while new shares use the logo-free composition.
+  const paths = [core.resultSharePath(rank, legend.id), `results-v3/${rank.id}/${legend.id}/`];
+  if (rank.id === 'rookie') paths.push(`results-v4/rookie/${legend.id}/`);
   for (const pagePath of paths) {
   const imagePath = core.resultImagePath(rank, legend.id);
   if (!fs.existsSync(path.join(dist, imagePath))) throw new Error(`Missing ${imagePath}`);

@@ -12,14 +12,12 @@
     .card{position:relative;width:1200px;height:630px;overflow:hidden;background:#26292c;isolation:isolate}
     .banners{position:absolute;inset:0;z-index:-2;overflow:hidden}
     .banner{position:absolute;top:-90px;width:350px;height:700px;background-color:#bb3037;background-image:linear-gradient(95deg,#6b171d55,transparent 20% 72%,#ef6b5620),url(images/apex-grit.jpg);background-size:cover;background-blend-mode:normal,overlay;clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%)}
-    .banner:after{content:"";position:absolute;top:250px;left:25px;width:300px;height:300px;background:url(images/apex-banner-mark.svg) center/contain no-repeat;opacity:.24}
     .banner:nth-child(1){left:28px;background-color:#a62a32}
     .banner:nth-child(2){left:425px;top:-65px;background-color:#bf3438}
     .banner:nth-child(3){left:822px;background-color:#a62a32}
     .card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#1e2026e8 0,#1e2026b0 17%,transparent 36%),linear-gradient(0deg,#171b20aa,transparent 25%)}
     .card:after{content:"";position:absolute;z-index:4;left:0;right:0;bottom:0;height:100px;background:linear-gradient(180deg,#26292c00,#26292c 68%);pointer-events:none}
-    .logo{position:absolute;z-index:5;left:28px;top:24px;width:128px;height:86px;object-fit:contain;filter:drop-shadow(0 2px 4px #10151ddd)}
-    .unofficial{position:absolute;z-index:5;left:176px;top:25px;margin:0;color:#eee4d6;font-size:26px;font-weight:600;line-height:1.3}
+    .unofficial{position:absolute;z-index:5;left:28px;top:25px;margin:0;color:#eee4d6;font-size:26px;font-weight:600;line-height:1.3}
     h1{position:absolute;z-index:5;left:50%;bottom:36px;width:max-content;max-width:calc(100% - 56px);height:82px;margin:0;padding:0 26px 6px;display:grid;place-items:center;transform:translateX(-50%);background:#eae0ce;color:#25272c;font-size:80px;font-weight:850;line-height:.95;letter-spacing:-.055em;text-align:center;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
     .art{position:absolute;inset:0;overflow:visible;transform:translateY(-110px)}
     .person{position:absolute;max-width:none;filter:drop-shadow(0 8px 7px #15191e55)}
@@ -34,8 +32,7 @@
 <body>
   <main class="card">
     <div class="banners" aria-hidden="true"><i class="banner"></i><i class="banner"></i><i class="banner"></i></div>
-    <img class="logo" src="images/logo.png" alt="APEX Legends">
-    <p class="unofficial">非公式ファンクイズ</p>
+    <p class="unofficial">APEX非公式ファンクイズ</p>
     <h1>このセリフ、どのレジェンド？</h1>
     <div class="art">
       <img class="person ash" src="images/legends/ash.png" alt="アッシュ">

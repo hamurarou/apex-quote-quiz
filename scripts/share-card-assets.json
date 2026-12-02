@@ -4,12 +4,6 @@
     "source": "https://media.contentapi.ea.com/content/dam/apex-legends/common/apex-section-bg-red-grit-texture-xl.jpg.adapt.1920w.jpg",
     "usage": "Unmodified EA texture, colored and positioned in the native HTML/CSS composition."
   },
-  "bannerMark": {
-    "file": "site/images/apex-banner-mark.svg",
-    "source": "https://www.svgrepo.com/svg/514704/apex-legends",
-    "sourceLicense": "CC0 as listed by SVG Repo",
-    "usage": "Existing emblem path filled for the banner print; Apex Legends trademarks remain with their owner."
-  },
   "legends": "The unmodified official transparent PNGs listed in site/sources.json.",
   "composition": "scripts/share-card.html; all placement, backgrounds and text are editable native HTML/CSS."
 }
