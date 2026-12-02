@@ -9,7 +9,7 @@ import json
 import subprocess
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageOps
 
 
 def metadata(site):
@@ -19,7 +19,8 @@ const vm = require('node:vm');
 const core = require('./site/quiz-core.js');
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync('./site/legends.js','utf8'),context);
-process.stdout.write(JSON.stringify({ranks:core.ranks.map(rank=>({...rank,imagePath:core.rankImagePath(rank)})),legends:context.window.LEGENDS}));
+vm.runInNewContext(fs.readFileSync('./site/result-data.js','utf8'),context);
+process.stdout.write(JSON.stringify({ranks:core.ranks.map(rank=>({...rank,imagePath:core.rankImagePath(rank)})),legends:context.window.LEGENDS,faceFrames:context.window.FAVORITE_ART_BOUNDS}));
 """
     result = subprocess.run(['node', '-e', source], cwd=site, capture_output=True, check=True, encoding='utf-8')
     return json.loads(result.stdout)
@@ -43,61 +44,69 @@ def fit_alpha(path, width, height):
     return artwork.resize((round(artwork.width * scale), round(artwork.height * scale)), Image.Resampling.LANCZOS)
 
 
-def centered_text(draw, text, center_x, top, font, fill):
-    width = draw.textlength(text, font=font)
-    draw.text((center_x - width / 2, top), text, font=font, fill=fill, anchor='lt')
-
-
-def render_assets(site, destination, font_path, selected=None):
+def render_assets(site, destination, font_path, selected=None, rank_assets=None):
     data = metadata(site)
-    dist = site / 'site'
-    cream = '#fff0d8'
-    font_title = typeface(font_path, 40, 650)
-    font_label = typeface(font_path, 31, 550)
-    font_rank = typeface(font_path, 74, 650)
-    base = Image.new('RGB', (1600, 840), '#30383f')
-    draw = ImageDraw.Draw(base)
-    draw.polygon([(880, 0), (1600, 0), (1600, 840), (670, 840)], fill='#ae352f')
-    draw.polygon([(1380, 0), (1600, 0), (1600, 840), (1160, 840)], fill='#c33f34')
-    draw.text((42, 32), 'このセリフ、どのレジェンド？', font=font_title, fill=cream, anchor='lt')
-    centered_text(draw, '私のランクは', 365, 126, font_label, '#e8d7be')
-    portraits = {}
+    source = site / 'site'
+    cream = '#f4ecd9'
+    title_font = typeface(font_path, 96, 750)
+    texture = Image.open(source / 'images/apex-grit.jpg').convert('L').resize((1600, 1048), Image.Resampling.LANCZOS).crop((0, 100, 1600, 940))
+    charcoal = ImageOps.colorize(texture, '#20252a', '#32383e')
+    red = ImageOps.colorize(texture, '#94272a', '#c43e37')
+    base = Image.blend(Image.new('RGB', (1600, 840), '#272c31'), charcoal, .30)
+    mask = Image.new('L', base.size)
+    ImageDraw.Draw(mask).polygon([(936, 0), (1600, 0), (1600, 840), (489, 840)], fill=255)
+    base.paste(red, (0, 0), mask)
+    ImageDraw.Draw(base).polygon([(1560, 0), (1600, 0), (1600, 840), (1113, 840)], fill='#aa3031')
+    # Upper-body frames are calibrated from the visible art, not PNG dimensions.
+    # Wide weapons and Lifeline's drone need additional clearance for the title.
+    horizontal_adjustments = {'alter': 160, 'ballistic': 210, 'lifeline': 220, 'valkyrie': 220}
+    portraits, portrait_positions = {}, {}
     for legend in data['legends']:
-        portraits[legend['id']] = fit_alpha(dist / 'images/legends' / f"{legend['id']}.png", 850, 780)
+        original = Image.open(source / 'images/legends' / f"{legend['id']}.png").convert('RGBA')
+        bounds = original.getchannel('A').getbbox()
+        face_x, face_top, face_width, _ = data['faceFrames'][legend['id']]
+        scale = max(430 / face_width, 800 / (bounds[3] - face_top))
+        if legend['id'] == 'ash':
+            scale = 900 / (bounds[3] - bounds[1])
+        art = original.crop(bounds)
+        art = art.resize((round(art.width * scale), round(art.height * scale)), Image.Resampling.LANCZOS)
+        portraits[legend['id']] = art
+        portrait_positions[legend['id']] = (round(1150 + horizontal_adjustments.get(legend['id'], 0) - (face_x + face_width / 2 - bounds[0]) * scale), round(40 + (bounds[1] - face_top) * scale))
     badges = {}
+    badge_sources = {}
     for rank in data['ranks']:
-        badges[rank['id']] = fit_alpha(dist / rank['imagePath'], 560, 500)
+        original = source / rank['imagePath']
+        override = rank_assets / f"{rank['id']}.png" if rank_assets else None
+        badge_sources[rank['id']] = override if override and override.exists() else original
+        badges[rank['id']] = fit_alpha(badge_sources[rank['id']], 500, 460)
     files = []
     for rank in data['ranks']:
         for legend in data['legends']:
-            key = (rank['id'], legend['id'])
-            if selected and key not in selected:
+            if selected and (rank['id'], legend['id']) not in selected:
                 continue
             canvas = base.convert('RGBA')
-            glow = Image.new('RGBA', canvas.size)
-            glow_draw = ImageDraw.Draw(glow)
-            color = tuple(int(rank['color'][index:index+2], 16) for index in (1,3,5))
-            glow_draw.ellipse((155, 210, 575, 655), fill=(*color, 74))
-            canvas = Image.alpha_composite(canvas, glow.filter(ImageFilter.GaussianBlur(75)))
-            badge = badges[rank['id']]
-            badge_xy = (round(365 - badge.width / 2), round(442 - badge.height / 2))
-            canvas.alpha_composite(badge, badge_xy)
             art = portraits[legend['id']]
-            art_xy = (round(1160 - art.width / 2), 840 - art.height)
-            assert art_xy[0] >= 680 and art_xy[1] >= 55
-            assert art_xy[0] + art.width <= 1600
+            art_xy = portrait_positions[legend['id']]
             shadow = Image.new('RGBA', canvas.size)
-            shadow.paste((22, 12, 19, 95), (art_xy[0]+6, art_xy[1]+10, art_xy[0]+6+art.width, art_xy[1]+10+art.height), art.getchannel('A'))
-            canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(12)))
+            shadow.paste((14, 18, 22, 100), (art_xy[0]+7, art_xy[1]+8, art_xy[0]+7+art.width, art_xy[1]+8+art.height), art.getchannel('A'))
+            canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(16)))
             canvas.alpha_composite(art, art_xy)
+            badge = badges[rank['id']]
+            badge_xy = (round(630 - badge.width / 2), round(555 - badge.height / 2))
+            shadow = Image.new('RGBA', canvas.size)
+            shadow.paste((12, 15, 18, 150), (badge_xy[0], badge_xy[1]+8, badge_xy[0]+badge.width, badge_xy[1]+8+badge.height), badge.getchannel('A'))
+            canvas = Image.alpha_composite(canvas, shadow.filter(ImageFilter.GaussianBlur(14)))
+            canvas.alpha_composite(badge, badge_xy)
             draw = ImageDraw.Draw(canvas)
-            centered_text(draw, rank['name'], 365, 735, font_rank, cream)
+            draw.text((64, 56), 'このセリフ、', font=title_font, fill=cream, anchor='lt')
+            draw.text((64, 164), 'どのレジェンド？', font=title_font, fill=cream, anchor='lt')
             folder = destination / rank['id']
             folder.mkdir(parents=True, exist_ok=True)
             path = folder / f"{legend['id']}.jpg"
-            canvas.convert('RGB').save(path, 'JPEG', quality=86, optimize=True, subsampling=0)
+            canvas.convert('RGB').save(path, 'JPEG', quality=92, optimize=True, subsampling=0)
             files.append({'rank':rank['id'], 'legend':legend['id'], 'file':str(path), 'bytes':path.stat().st_size,
-                          'characterHeight':art.height, 'badgeHeight':badge.height})
+                          'characterHeight':art.height, 'badgeHeight':badge.height, 'titleFontSize':96,
+                          'characterTop':art_xy[1], 'characterLeft':art_xy[0], 'badgeSource':str(badge_sources[rank['id']])})
     return {'images':len(files), 'totalBytes':sum(x['bytes'] for x in files), 'maxBytes':max(x['bytes'] for x in files), 'files':files}
 
 
@@ -107,11 +116,16 @@ if __name__ == '__main__':
     parser.add_argument('--font', required=True, type=Path)
     parser.add_argument('--destination', type=Path)
     parser.add_argument('--sample', action='store_true')
+    parser.add_argument('--rank-assets', type=Path)
+    parser.add_argument('--rank')
     parser.add_argument('--report', type=Path)
     options = parser.parse_args()
-    destination = options.destination or options.site / 'site/images/results-v5'
+    destination = options.destination or options.site / 'site/images/results-v6'
     selected = {('gold','ash'),('apex-predator','lifeline'),('rookie','axle')} if options.sample else None
-    report = render_assets(options.site, destination, options.font, selected)
+    if options.rank:
+        selected = {(options.rank, legend['id']) for legend in metadata(options.site)['legends']}
+    rank_assets = options.rank_assets or options.site / 'scripts/assets/share-ranks'
+    report = render_assets(options.site, destination, options.font, selected, rank_assets)
     if options.report:
         options.report.write_text(json.dumps(report, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     print(json.dumps({k:v for k,v in report.items() if k!='files'}, ensure_ascii=False))

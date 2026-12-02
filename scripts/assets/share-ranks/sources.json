@@ -1,0 +1,48 @@
+{
+  "description": "Original Apex Legends rank emblems used for result share composition. Game art belongs to Electronic Arts / Respawn Entertainment.",
+  "sourcePage": "https://apexlegends.fandom.com/wiki/Category:Ranked_tier_icons",
+  "assets": [
+    {
+      "id": "rookie",
+      "file": "rookie.png",
+      "url": "https://boostpirate.com/static/img/ranks/apex/rookie-iv.webp?v=ab331dc0b0",
+      "sourcePage": "https://boostpirate.com/guides/apex-legends-ranks-explained",
+      "notes": "Same Rookie IV emblem as existing rookie-v2.png, at 256px instead of 120px."
+    },
+    {
+      "id": "bronze",
+      "file": "bronze.png",
+      "url": "https://static.wikia.nocookie.net/apexlegends_gamepedia_en/images/4/45/Ranked_Tier1_Bronze.png/revision/latest"
+    },
+    {
+      "id": "silver",
+      "file": "silver.png",
+      "url": "https://static.wikia.nocookie.net/apexlegends_gamepedia_en/images/4/4c/Ranked_Tier2_Silver.png/revision/latest"
+    },
+    {
+      "id": "gold",
+      "file": "gold.png",
+      "url": "https://static.wikia.nocookie.net/apexlegends_gamepedia_en/images/7/75/Ranked_Tier3_Gold.png/revision/latest"
+    },
+    {
+      "id": "platinum",
+      "file": "platinum.png",
+      "url": "https://static.wikia.nocookie.net/apexlegends_gamepedia_en/images/1/18/Ranked_Tier4_Platinum.png/revision/latest"
+    },
+    {
+      "id": "diamond",
+      "file": "diamond.png",
+      "url": "https://static.wikia.nocookie.net/apexlegends_gamepedia_en/images/1/1e/Ranked_Tier5_Diamond.png/revision/latest"
+    },
+    {
+      "id": "master",
+      "file": "master.png",
+      "url": "https://static.wikia.nocookie.net/apexlegends_gamepedia_en/images/7/70/Ranked_Tier6_Master.png/revision/latest"
+    },
+    {
+      "id": "apex-predator",
+      "file": "apex-predator.png",
+      "url": "https://static.wikia.nocookie.net/apexlegends_gamepedia_en/images/4/43/Ranked_Tier7_Apex_Predator.png/revision/latest"
+    }
+  ]
+}

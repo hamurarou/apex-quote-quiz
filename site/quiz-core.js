@@ -105,7 +105,7 @@
   function resultSharePath(rank, legendId) {
     rankImagePath(rank);
     if (!/^[a-z]+(?:-[a-z]+)*$/.test(legendId)) throw new Error("レジェンドを確認してください");
-    const version = "results-v5";
+    const version = "results-v6";
     return `${version}/${rank.id}/${legendId}/`;
   }
   function resultImagePath(rank, legendId) {

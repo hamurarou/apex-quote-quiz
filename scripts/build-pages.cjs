@@ -26,8 +26,8 @@ fs.writeFileSync(path.join(dist, 'index.html'), home);
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 
 for (const rank of core.ranks) for (const legend of context.window.LEGENDS) {
-  // Keep old result links while new shares use the logo-free composition.
-  const paths = [core.resultSharePath(rank, legend.id), `results-v3/${rank.id}/${legend.id}/`];
+  // All previously shared result pages point to the current composition.
+  const paths = [core.resultSharePath(rank, legend.id), `results-v3/${rank.id}/${legend.id}/`, `results-v5/${rank.id}/${legend.id}/`];
   if (rank.id === 'rookie') paths.push(`results-v4/rookie/${legend.id}/`);
   for (const pagePath of paths) {
   const imagePath = core.resultImagePath(rank, legend.id);

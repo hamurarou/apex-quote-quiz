@@ -47,8 +47,8 @@ for (const rank of core.ranks) for (const legend of data.LEGENDS) {
   assert(fs.existsSync(path.join(dist, core.resultImagePath(rank, legend.id))));
   assert(fs.existsSync(path.join(dist, 'images/legends', `${legend.id}.png`)));
   if (rank.id === 'rookie') {
-    assert.equal(pagePath, `results-v5/rookie/${legend.id}/`);
-    for (const version of ['results-v3','results-v4']) {
+    assert.equal(pagePath, `results-v6/rookie/${legend.id}/`);
+    for (const version of ['results-v3','results-v4','results-v5']) {
       const legacyPath = `${version}/rookie/${legend.id}/`;
       const legacy = fs.readFileSync(path.join(dist, legacyPath, 'index.html'), 'utf8');
       assert(legacy.includes(`<meta property="og:url" content="${new URL(legacyPath, origin).href}">`));
