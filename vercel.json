@@ -4,6 +4,14 @@
   "buildCommand": "node scripts/build-vercel.cjs",
   "outputDirectory": "dist",
   "public": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "apex-serifu-quiz.vercel.app" }],
+      "destination": "https://legend-serihuquiz.vercel.app/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/quiz-events",

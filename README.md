@@ -6,18 +6,18 @@ Apex Legendsの非公式ファンクイズ。全28人・391件から、通常セ
 
 ## 公開
 
-公開URL: https://apex-serifu-quiz.vercel.app/
+公開URL: https://legend-serihuquiz.vercel.app/
 
-Vercelのプロジェクト名は `apex-serifu-quiz`、無料Hobbyプランです。`vercel.json` のビルド設定で `dist/` を公開します。`PUBLIC_SITE_URL` を指定しない場合はVercelが提供する本番URLを使用し、以前のホスト名や個人アカウント名が公開ファイルに残っていないか検査します。
+Vercelの内部プロジェクト名は `apex-serifu-quiz`、公開ドメインは `legend-serihuquiz.vercel.app` です。無料Hobbyプランで、`vercel.json` のビルド設定により `dist/` を公開します。`PUBLIC_SITE_URL` の既定値は上記の公開URLです。以前のホスト名や個人アカウント名が公開ファイルに残っていないか検査します。
 
-GitHub Pagesは旧リンクを新URLへ転送する用途で維持します。`main` への変更で転送ページを更新します。VercelにはソースZIPをアップロードしているため、GitHubへのpushだけではVercel側は更新されません。
+GitHub Pagesと以前のVercelドメインは、新URLへの転送用に維持します。`main` への変更でGitHub Pagesの転送ページを更新します。Vercelは認証済みCLIで公開しているため、GitHubへのpushだけでは更新されません。公開コマンドは `pnpm dlx vercel@68.0.0 deploy --prod --yes --scope hamutarou --project apex-serifu-quiz --build-env PUBLIC_SITE_URL=https://legend-serihuquiz.vercel.app/` です。
 
 ## ローカル確認
 
 Node.js 24を使用します。追加パッケージは不要です。
 
 ```sh
-node scripts/build-pages.cjs https://apex-serifu-quiz.vercel.app/
+node scripts/build-pages.cjs https://legend-serihuquiz.vercel.app/
 node scripts/check-pages.cjs
 ```
 

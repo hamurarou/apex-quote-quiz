@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '../dist');
-const origin = 'https://apex-serifu-quiz.vercel.app/';
+const origin = 'https://legend-serihuquiz.vercel.app/';
 let count = 0;
 function visit(directory) {
   for (const entry of fs.readdirSync(directory, {withFileTypes:true})) {

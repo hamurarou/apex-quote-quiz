@@ -15,7 +15,7 @@
 
 Sitesプロジェクト `appgprj_6b0e583b23648191806405ac14c9614e` のCloudflare D1、バインディング `DB`、テーブル `quiz_sessions`。
 
-公開サイトの書込口は `https://apex-serifu-quiz.vercel.app/api/quiz-events`。Vercelから既存のSitesバックエンドへ転送し、移行前と同じDBに保存する。読み取りAPI・公開管理画面は用意しない。DBは公開GitHubリポジトリに含まれない。
+公開サイトの書込口は `https://legend-serihuquiz.vercel.app/api/quiz-events`。Vercelから既存のSitesバックエンドへ転送し、移行前と同じDBに保存する。読み取りAPI・公開管理画面は用意しない。DBは公開GitHubリポジトリに含まれない。
 
 このチャットで「統計を見せて」「CSVで出して」と頼むと、Sitesの所有者向け `read_database_overview` と `read_database_table_rows` で確認・取得できる。取得済みデータの集計は `scripts/summarize-statistics.cjs` を使う。
 
