@@ -13,7 +13,7 @@
     const keys = Array.from({length:localStorage.length}, (_, i) => localStorage.key(i)).filter(key => key?.startsWith(prefix));
     for (const key of keys) {
       const item = JSON.parse(localStorage.getItem(key));
-      if (item && Number.isFinite(item.queuedAt) && Date.now() - item.queuedAt < maxAge && item.event?.sessionId && ['start','complete'].includes(item.event.type)) pending.push(item);
+      if (item && Number.isFinite(item.queuedAt) && Date.now() - item.queuedAt < maxAge && item.event?.sessionId && ['start','complete','visit'].includes(item.event.type)) pending.push(item);
       else localStorage.removeItem(key);
     }
     pending.sort((a, b) => a.queuedAt - b.queuedAt);
@@ -75,8 +75,23 @@
       enqueue({type:'complete', sessionId:run.sessionId, favoriteLegendId:run.favoriteLegendId, score});
     },
   };
+  function recordVisit() {
+    if (!enabled || !crypto.randomUUID) return;
+    const key = 'apex-quiz-visitor-v1';
+    const now = Date.now();
+    let visitor;
+    try { visitor = JSON.parse(localStorage.getItem(key)); } catch {}
+    if (!visitor || typeof visitor.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(visitor.id) || !Number.isFinite(visitor.createdAt) || now - visitor.createdAt >= 30 * 24 * 60 * 60 * 1000) {
+      visitor = {id:crypto.randomUUID(), createdAt:now};
+      try { localStorage.setItem(key, JSON.stringify(visitor)); } catch {}
+    }
+    // One page load is one visit; retries keep the same ID. No URL or referrer is sent.
+    enqueue({type:'visit', sessionId:crypto.randomUUID(), visitorId:visitor.id,
+      pageType:/\/results-v\d+\//.test(location.pathname) ? 'result' : 'home'});
+  }
   window.addEventListener('online', flush);
   window.addEventListener('pageshow', flush);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') void flush(); });
+  recordVisit();
   void flush();
 })();
