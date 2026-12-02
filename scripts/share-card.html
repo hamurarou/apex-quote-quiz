@@ -9,23 +9,31 @@
     *{box-sizing:border-box}
     html,body{margin:0;width:1200px;height:630px;overflow:hidden}
     body{color:#fff0db;font-family:Arena,sans-serif}
-    .card{position:relative;width:1200px;height:630px;overflow:hidden;background:#27292c url(images/share-flags.svg) center/cover}
-    .card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#15191e50,transparent 29%),url(images/arena-texture.svg) center/640px;opacity:.5}
+    .card{position:relative;width:1200px;height:630px;overflow:hidden;background:#26292c;isolation:isolate}
+    .banners{position:absolute;inset:0;z-index:-2;overflow:hidden}
+    .banner{position:absolute;top:-90px;width:350px;height:700px;background-color:#bb3037;background-image:linear-gradient(95deg,#6b171d55,transparent 20% 72%,#ef6b5620),url(images/apex-grit.jpg);background-size:cover;background-blend-mode:normal,overlay;clip-path:polygon(0 0,100% 0,100% 85%,50% 100%,0 85%)}
+    .banner:after{content:"";position:absolute;top:250px;left:25px;width:300px;height:300px;background:url(images/apex-banner-mark.svg) center/contain no-repeat;opacity:.24}
+    .banner:nth-child(1){left:28px;transform:rotate(-5deg);background-color:#a62a32}
+    .banner:nth-child(2){left:425px;top:-65px;background-color:#bf3438}
+    .banner:nth-child(3){left:822px;transform:rotate(5deg);background-color:#a62a32}
+    .card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#1e2026e8 0,#1e2026b0 17%,transparent 36%),linear-gradient(0deg,#171b20aa,transparent 25%)}
     .logo{position:absolute;z-index:5;left:38px;top:26px;width:106px;height:82px;object-fit:contain}
     h1{position:absolute;z-index:5;left:164px;right:22px;top:22px;margin:0;font-size:64px;font-weight:700;line-height:1.2;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 3px 5px #37141665}
     .copy{position:absolute;z-index:5;top:108px;left:165px;font-size:32px;font-weight:600;margin:0;line-height:1.35;text-shadow:0 2px 3px #37141665}
-    .art{position:absolute;inset:170px 0 65px;overflow:hidden;mask-image:linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent)}
+    .art{position:absolute;inset:0;overflow:visible}
     .person{position:absolute;max-width:none;filter:drop-shadow(0 8px 7px #15191e55)}
-    /* Keep the official transparent cutouts free of individual panels and rectangular masks.
-       Judge the faces, shoulders and visible chest together in the final 1200x630 render. */
-    .person.ash{width:1344px;height:756px;left:-423px;top:-20px;z-index:2}
-    .person.sparrow{width:1232px;height:693px;left:86.3px;top:-12.1px;z-index:1;clip-path:polygon(0 0,100% 0,100% 100%,55% 100%,44% 54%,0 48%)}
-    .person.conduit{width:1120px;height:630px;left:410px;top:-10px;z-index:3}
-    .rules{position:absolute;z-index:5;bottom:17px;left:0;right:0;text-align:center;font-weight:700;font-size:30px;line-height:1.35;letter-spacing:.04em;text-shadow:0 2px 4px #15191e}
+    /* Place the visible bodies, not the 16:9 transparent image canvases.
+       Sparrow leans left of his torso: his waist belongs between Ash and Conduit.
+       Preserve the original art: no torso masks, knee cutouts, or portrait frames. */
+    .person.ash{width:1120px;height:630px;left:-295px;top:130px;z-index:2}
+    .person.sparrow{width:1008px;height:567px;left:100px;top:139px;z-index:1}
+    .person.conduit{width:952px;height:535.5px;left:485px;top:139px;z-index:3}
+    .rules{position:absolute;z-index:5;bottom:0;left:0;right:0;padding:46px 0 17px;background:linear-gradient(transparent,#191d22ef 51%,#191d22);text-align:center;font-weight:700;font-size:30px;line-height:1.35;letter-spacing:.04em;text-shadow:0 2px 4px #15191e}
   </style>
 </head>
 <body>
   <main class="card">
+    <div class="banners" aria-hidden="true"><i class="banner"></i><i class="banner"></i><i class="banner"></i></div>
     <img class="logo" src="images/logo.png" alt="APEX Legends">
     <h1>このセリフ、どのレジェンド？</h1>
     <p class="copy">普段どれだけセリフを聞いてる？</p>
