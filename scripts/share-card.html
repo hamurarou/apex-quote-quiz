@@ -14,19 +14,20 @@
     .logo{position:absolute;left:45px;top:32px;width:95px;height:72px;object-fit:contain}
     h1{position:absolute;z-index:5;left:165px;right:30px;top:24px;margin:0;font-size:51px;font-weight:700;line-height:1.4;letter-spacing:-.04em;text-shadow:0 3px 8px #4d171b55}
     .copy{position:absolute;z-index:5;top:94px;left:165px;font-size:24px;font-weight:500;margin:0}
-    .art{position:absolute;inset:160px 0 70px;overflow:hidden}
-    .portrait{position:absolute;top:0;bottom:0;width:360px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 80%,transparent);mask-composite:intersect}
+    .art{position:absolute;inset:195px 0 65px;overflow:hidden}
+    .portrait{position:absolute;top:0;bottom:0;width:360px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 92%,transparent);mask-composite:intersect}
     .portrait.ash{left:60px}
-    .portrait.sparrow{left:420px}
+    .portrait.sparrow{left:420px;clip-path:polygon(0 0,100% 0,100% 100%,38% 100%,38% 82%,0 82%)}
     .portrait.conduit{left:780px}
     .person{position:absolute;max-width:none;filter:drop-shadow(0 12px 12px #32101565)}
-    /* Chest-up crops. Hood/hair-to-chin height is 240px for each portrait,
-       with the head tops at y=190. Horizontal centers are 240, 600 and 960.
-       Weapon extents do not determine the portrait scale or overlap a neighbor. */
-    .ash .person{width:1581.176px;height:889.412px;left:-582.353px;top:-26.471px}
-    .sparrow .person{width:1816.216px;height:1021.622px;left:-578.919px;top:-70.541px}
-    .conduit .person{width:1879.720px;height:1057.343px;left:-734.685px;top:-124.406px}
-    .fade{position:absolute;z-index:4;bottom:0;left:0;right:0;height:110px;background:linear-gradient(transparent,#a92f29 88%)}
+    /* Show the whole upper chest, not only the face and shoulders.
+       Head tops: y=215. The crop ends at y=565, through the lower chest;
+       belts and waists stay below the crop. Heads occupy about half of each bust.
+       Source canvases all measure 1120x630. */
+    .ash .person{width:1232px;height:693px;left:-414px;top:-24px}
+    .sparrow .person{width:1276.8px;height:718.2px;left:-353.52px;top:-50.68px}
+    .conduit .person{width:1321.6px;height:743.4px;left:-463.1px;top:-88.56px}
+    .fade{position:absolute;z-index:4;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,#a92f29 88%)}
     .rules{position:absolute;z-index:5;bottom:26px;left:0;right:0;text-align:center;font-weight:700;font-size:24px;letter-spacing:.05em}
   </style>
 </head>
