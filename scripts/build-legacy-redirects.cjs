@@ -23,6 +23,7 @@ function visit(directory) {
   }
 }
 visit(root);
-assert.equal(count, 254);
+// 224 current results, 224 v3 results, 28 v4 rookie results, home and references.
+assert.equal(count, 478);
 fs.copyFileSync(path.join(root, 'index.html'), path.join(root, '404.html'));
 console.log(`Prepared ${count} forwarding pages and a fallback for previous shared links.`);
