@@ -9,8 +9,6 @@
   if (prepared.issues.length) console.warn("セリフデータの確認:", prepared.issues);
   const state = { view: "home", filter: "all", session: [], index: 0, answers: [], answered: false, lastResult: null, favoriteLegendId: null, draftFavoriteId: null, statisticsRun: null };
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // Illustrative values requested for the design. These are not measured player data.
-  const sampleDistribution = {rookie:8,bronze:14,silver:22,gold:26,platinum:19,diamond:8,master:2.5,"apex-predator":0.5};
   function el(tag, className, text) {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -201,10 +199,6 @@
     $("#rank-label").textContent = rank.name;
     $("#result-correct").textContent = correct;
     $("#result-total").textContent = ` / ${total} 問正解`;
-    const rankIndex = core.ranks.findIndex(tier => tier.id === rank.id);
-    const upperPercent = core.ranks.slice(rankIndex).reduce((sum, tier) => sum + sampleDistribution[tier.id], 0);
-    $("#rank-percentile").textContent = `上位 ${upperPercent}% の目安`;
-    $("#rank-share-percent").textContent = `${rank.name}は全体の ${sampleDistribution[rank.id]}%`;
     const favorite = byId.get(state.favoriteLegendId);
     $("#result-legend-art").replaceChildren(legendArtwork(favorite, window.LEGEND_ART_BOUNDS[favorite.id], "result-legend-artwork"));
     $("#result-legend-quote").textContent = quoteText(window.RESULT_REACTIONS[favorite.id]);
@@ -214,7 +208,7 @@
     core.ranks.forEach(tier => {
       const item = el("div", `rank-step${tier.id === rank.id ? " current" : ""}`);
       item.style.setProperty("--rank-color", tier.color);
-      item.append(rankBadge(tier), el("strong", "", tier.name), el("span", "rank-range", `${tier.range}正解`), el("b", "rank-percent", `${sampleDistribution[tier.id]}%`));
+      item.append(rankBadge(tier), el("strong", "", tier.name), el("span", "rank-range", `${tier.range}正解`));
       if (tier.id === rank.id) item.append(el("span", "current-rank", "あなたのランク"));
       if (tier.id === rank.id) item.setAttribute("aria-label", `今回のランク：${tier.name}、${tier.range}`);
       $("#rank-ladder").append(item);
