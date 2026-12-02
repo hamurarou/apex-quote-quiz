@@ -7,7 +7,7 @@
   const prepared = core.prepareQuestions(window.QUIZ_DATA || [], legends, window.QUIZ_SOURCES || {}, window.QUIZ_CATEGORIES || {});
   const questions = prepared.questions;
   if (prepared.issues.length) console.warn("セリフデータの確認:", prepared.issues);
-  const state = { view: "home", filter: "all", session: [], index: 0, answers: [], answered: false, lastResult: null, favoriteLegendId: null, draftFavoriteId: null };
+  const state = { view: "home", filter: "all", session: [], index: 0, answers: [], answered: false, lastResult: null, favoriteLegendId: null, draftFavoriteId: null, statisticsRun: null };
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Illustrative values requested for the design. These are not measured player data.
   const sampleDistribution = {rookie:8,bronze:14,silver:22,gold:26,platinum:19,diamond:8,master:2.5,"apex-predator":0.5};
@@ -151,6 +151,7 @@
     state.session = core.createSession(questions, legends, 10);
     state.index = 0;
     state.answers = [];
+    state.statisticsRun = window.QuizStatistics?.start(state.favoriteLegendId) || null;
     setView("game");
     location.hash = "quiz";
     renderQuestion();
@@ -163,6 +164,7 @@
     const legend = byId.get(question.legendId);
     const correct = id === question.legendId;
     state.answers.push({ question, selectedId: id, correct });
+    if (state.answers.length === state.session.length) window.QuizStatistics?.complete(state.statisticsRun, score());
     $("#answers").querySelectorAll("button").forEach(button => {
       button.disabled = true;
       if (button.dataset.id === question.legendId) {
