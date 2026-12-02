@@ -1,0 +1,7 @@
+{
+  "name": "apex-serifu-quiz",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "build": "node scripts/build-vercel.cjs" },
+  "engines": { "node": "24.x" }
+}

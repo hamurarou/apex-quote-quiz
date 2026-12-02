@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node scripts/build-vercel.cjs",
+  "outputDirectory": "dist",
+  "public": false,
+  "rewrites": [
+    {
+      "source": "/api/quiz-events",
+      "destination": "https://serifu-quiz-1201.mintycrust5.chatgpt.site/api/quiz-events"
+    }
+  ]
+}

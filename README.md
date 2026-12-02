@@ -2,24 +2,26 @@
 
 Apex Legendsの非公式ファンクイズ。全28人・391件から、通常セリフ8問とアビリティ／アルティメット2問を出題します。
 
-`site/` にHTML、JavaScript、画像、フォントを保存しています。GitHub Pagesの公開URLを使って、トップページと224通りの結果共有ページを自動生成します。X共有画像にはランクと選択したレジェンドを表示します。
+`site/` にHTML、JavaScript、画像、フォントを保存しています。Vercelの公開URLを使って、トップページと224通りの結果共有ページを自動生成します。X共有画像にはランクと選択したレジェンドを表示します。
 
 ## 公開
 
-GitHubのリポジトリでPagesの公開元をGitHub Actionsに設定すると、`main` ブランチへの変更で公開されます。
+公開URL: https://apex-serifu-quiz.vercel.app/
 
-公開URLは `actions/configure-pages` が取得するため、アカウント名やリポジトリ名をソースへ直接書く必要はありません。
+Vercelのプロジェクト名は `apex-serifu-quiz`、無料Hobbyプランです。`vercel.json` のビルド設定で `dist/` を公開します。`PUBLIC_SITE_URL` を指定しない場合はVercelが提供する本番URLを使用し、以前のホスト名や個人アカウント名が公開ファイルに残っていないか検査します。
+
+GitHub Pagesは旧リンクを新URLへ転送する用途で維持します。`main` への変更で転送ページを更新します。VercelにはソースZIPをアップロードしているため、GitHubへのpushだけではVercel側は更新されません。
 
 ## ローカル確認
 
 Node.js 24を使用します。追加パッケージは不要です。
 
 ```sh
-node scripts/build-pages.cjs https://example.github.io/apex-quote-quiz/
+node scripts/build-pages.cjs https://apex-serifu-quiz.vercel.app/
 node scripts/check-pages.cjs
 ```
 
-上のURLは例です。公開時はGitHub Pagesから実際のURLを取得します。
+Vercel公開用ビルドは `node scripts/build-vercel.cjs`、旧GitHub Pages用の転送ページは通常ビルド後に `node scripts/build-legacy-redirects.cjs` で生成します。転送ページをVercelにアップロードしないでください。
 
 問題と使用場面は `site/data.js`、確認資料は `site/quote-notes.json` にあります。記事本文・提供されたゲーム内字幕の確認と、現在のゲーム音声との照合は区別しています。
 

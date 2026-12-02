@@ -1,0 +1,8 @@
+.git
+.github
+.vercel
+node_modules
+dist
+STATISTICS.md
+README.md
+*.zip

@@ -1,7 +1,11 @@
 (() => {
   'use strict';
-  const endpoint = 'https://serifu-quiz-1201.mintycrust5.chatgpt.site/api/quiz-events';
-  const enabled = location.origin === 'https://hamurarou.github.io' || location.origin === 'https://serifu-quiz-1201.mintycrust5.chatgpt.site';
+  const endpoint = '/api/quiz-events';
+  let enabled = false;
+  try {
+    const canonical = document.querySelector('link[rel="canonical"]');
+    enabled = location.protocol === 'https:' && new URL(canonical.href).origin === location.origin;
+  } catch { /* Local builds and previews do not contribute to production statistics. */ }
   const prefix = 'apex-quiz-statistics-event-v1:';
   const maxAge = 7 * 24 * 60 * 60 * 1000;
   let pending = [], busy = false, retryTimer = null;
