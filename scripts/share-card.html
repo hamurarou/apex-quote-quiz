@@ -14,13 +14,18 @@
     .logo{position:absolute;left:45px;top:32px;width:95px;height:72px;object-fit:contain}
     h1{position:absolute;z-index:5;left:165px;right:30px;top:24px;margin:0;font-size:51px;font-weight:700;line-height:1.4;letter-spacing:-.04em;text-shadow:0 3px 8px #4d171b55}
     .copy{position:absolute;z-index:5;top:94px;left:165px;font-size:24px;font-weight:500;margin:0}
-    .art{position:absolute;inset:140px 0 0;overflow:hidden}
+    .art{position:absolute;inset:160px 0 70px;overflow:hidden}
+    .portrait{position:absolute;top:0;bottom:0;width:360px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 80%,transparent);mask-composite:intersect}
+    .portrait.ash{left:60px}
+    .portrait.sparrow{left:420px}
+    .portrait.conduit{left:780px}
     .person{position:absolute;max-width:none;filter:drop-shadow(0 12px 12px #32101565)}
-    /* Place the faces, rather than the transparent source-image centers, at equal intervals.
-       Eye-line: y=315. Source face anchors: Ash (540,146), Sparrow (468,150), Conduit (545,164). */
-    .ash{width:1456px;height:819px;left:-462px;top:-14.8px;z-index:1}
-    .sparrow{width:1265.6px;height:711.9px;left:71.16px;top:5.5px;z-index:2}
-    .conduit{width:1052.8px;height:592.2px;left:447.7px;top:20.84px;z-index:3}
+    /* Chest-up crops. Hood/hair-to-chin height is 240px for each portrait,
+       with the head tops at y=190. Horizontal centers are 240, 600 and 960.
+       Weapon extents do not determine the portrait scale or overlap a neighbor. */
+    .ash .person{width:1581.176px;height:889.412px;left:-582.353px;top:-26.471px}
+    .sparrow .person{width:1816.216px;height:1021.622px;left:-578.919px;top:-70.541px}
+    .conduit .person{width:1879.720px;height:1057.343px;left:-734.685px;top:-124.406px}
     .fade{position:absolute;z-index:4;bottom:0;left:0;right:0;height:110px;background:linear-gradient(transparent,#a92f29 88%)}
     .rules{position:absolute;z-index:5;bottom:26px;left:0;right:0;text-align:center;font-weight:700;font-size:24px;letter-spacing:.05em}
   </style>
@@ -31,9 +36,9 @@
     <h1>このセリフ、どのレジェンド？</h1>
     <p class="copy">普段どれだけセリフを聞いてる？</p>
     <div class="art">
-      <img class="person ash" src="images/legends/ash.png" alt="アッシュ">
-      <img class="person sparrow" src="images/legends/sparrow.png" alt="スパロー">
-      <img class="person conduit" src="images/legends/conduit.png" alt="コンジット">
+      <div class="portrait ash"><img class="person" src="images/legends/ash.png" alt="アッシュ"></div>
+      <div class="portrait sparrow"><img class="person" src="images/legends/sparrow.png" alt="スパロー"></div>
+      <div class="portrait conduit"><img class="person" src="images/legends/conduit.png" alt="コンジット"></div>
     </div>
     <div class="fade"></div>
     <div class="rules">全10問 ／ 4択 ／ 時間制限なし</div>
