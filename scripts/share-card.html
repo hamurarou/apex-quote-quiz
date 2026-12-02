@@ -9,26 +9,19 @@
     *{box-sizing:border-box}
     html,body{margin:0;width:1200px;height:630px;overflow:hidden}
     body{color:#fff0db;font-family:Arena,sans-serif}
-    .card{position:relative;width:1200px;height:630px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#df483b,#922825)}
-    .card:before{content:"";position:absolute;inset:0;background:url(images/arena-texture.svg) center/600px;opacity:.18}
-    .logo{position:absolute;left:45px;top:32px;width:95px;height:72px;object-fit:contain}
-    h1{position:absolute;z-index:5;left:165px;right:30px;top:24px;margin:0;font-size:51px;font-weight:700;line-height:1.4;letter-spacing:-.04em;text-shadow:0 3px 8px #4d171b55}
-    .copy{position:absolute;z-index:5;top:94px;left:165px;font-size:24px;font-weight:500;margin:0}
-    .art{position:absolute;inset:195px 0 65px;overflow:hidden}
-    .portrait{position:absolute;top:0;bottom:0;width:360px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 92%,transparent);mask-composite:intersect}
-    .portrait.ash{left:60px}
-    .portrait.sparrow{left:420px;clip-path:polygon(0 0,100% 0,100% 100%,38% 100%,38% 82%,0 82%)}
-    .portrait.conduit{left:780px}
-    .person{position:absolute;max-width:none;filter:drop-shadow(0 12px 12px #32101565)}
-    /* Show the whole upper chest, not only the face and shoulders.
-       Head tops: y=215. The crop ends at y=565, through the lower chest;
-       belts and waists stay below the crop. Heads occupy about half of each bust.
-       Source canvases all measure 1120x630. */
-    .ash .person{width:1232px;height:693px;left:-414px;top:-24px}
-    .sparrow .person{width:1276.8px;height:718.2px;left:-353.52px;top:-50.68px}
-    .conduit .person{width:1321.6px;height:743.4px;left:-463.1px;top:-88.56px}
-    .fade{position:absolute;z-index:4;bottom:0;left:0;right:0;height:48px;background:linear-gradient(transparent,#a92f29 88%)}
-    .rules{position:absolute;z-index:5;bottom:26px;left:0;right:0;text-align:center;font-weight:700;font-size:24px;letter-spacing:.05em}
+    .card{position:relative;width:1200px;height:630px;overflow:hidden;background:#27292c url(images/share-flags.svg) center/cover}
+    .card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#15191e50,transparent 29%),url(images/arena-texture.svg) center/640px;opacity:.5}
+    .logo{position:absolute;z-index:5;left:38px;top:26px;width:106px;height:82px;object-fit:contain}
+    h1{position:absolute;z-index:5;left:164px;right:22px;top:22px;margin:0;font-size:64px;font-weight:700;line-height:1.2;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 3px 5px #37141665}
+    .copy{position:absolute;z-index:5;top:108px;left:165px;font-size:32px;font-weight:600;margin:0;line-height:1.35;text-shadow:0 2px 3px #37141665}
+    .art{position:absolute;inset:170px 0 65px;overflow:hidden;mask-image:linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent)}
+    .person{position:absolute;max-width:none;filter:drop-shadow(0 8px 7px #15191e55)}
+    /* Keep the official transparent cutouts free of individual panels and rectangular masks.
+       Judge the faces, shoulders and visible chest together in the final 1200x630 render. */
+    .person.ash{width:1344px;height:756px;left:-423px;top:-20px;z-index:2}
+    .person.sparrow{width:1232px;height:693px;left:86.3px;top:-12.1px;z-index:1;clip-path:polygon(0 0,100% 0,100% 100%,55% 100%,44% 54%,0 48%)}
+    .person.conduit{width:1120px;height:630px;left:410px;top:-10px;z-index:3}
+    .rules{position:absolute;z-index:5;bottom:17px;left:0;right:0;text-align:center;font-weight:700;font-size:30px;line-height:1.35;letter-spacing:.04em;text-shadow:0 2px 4px #15191e}
   </style>
 </head>
 <body>
@@ -37,11 +30,10 @@
     <h1>このセリフ、どのレジェンド？</h1>
     <p class="copy">普段どれだけセリフを聞いてる？</p>
     <div class="art">
-      <div class="portrait ash"><img class="person" src="images/legends/ash.png" alt="アッシュ"></div>
-      <div class="portrait sparrow"><img class="person" src="images/legends/sparrow.png" alt="スパロー"></div>
-      <div class="portrait conduit"><img class="person" src="images/legends/conduit.png" alt="コンジット"></div>
+      <img class="person ash" src="images/legends/ash.png" alt="アッシュ">
+      <img class="person sparrow" src="images/legends/sparrow.png" alt="スパロー">
+      <img class="person conduit" src="images/legends/conduit.png" alt="コンジット">
     </div>
-    <div class="fade"></div>
     <div class="rules">全10問 ／ 4択 ／ 時間制限なし</div>
   </main>
 </body>
